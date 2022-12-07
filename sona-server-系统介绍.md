@@ -8,9 +8,59 @@ sona-server 一共包含7个模块
 *  sona-demo-web 是一个简单的聊天室 demo，可以基于它快速体验聊天室基本的语音、消息、打赏等功能
 
 因为sona-server是一套完整的语音房系统，依赖比较多，包括：
-springboot/dubbo/zookeeper/apollo/cat/redis/rocketmq/kafka/mysql/elasticsearch/hbase
+Springboot/Dubbo/Zookeeper/Apollo/Cat/Redis/RocketMQ/Kafka/MySql/ElasticSearch/HBase
 
 每个模块都可单独打包，可以在 pom.xml 文件中配置自己公司的maven仓库，方便服务部署。
 
 ![Architecture](https://github.com/BixinTech/sona-server/blob/v1.0/doc/Sona%20%E6%9E%B6%E6%9E%84.jpg?raw=true)
+
+
+## Apollo 配置
+
+### sona-gateway
+
+| key      | Description | value     |
+| :---        |    :----   |          :--- |
+|dubbo.registry.address      | dubbo注册地址       | zookeeper://127.0.0.1:2181   |
+|spring.kafka.bootstrap-servers   | kafka server配置        | 127.0.0.1:9092    |
+|rocketmq.name-server   | rocketmq server配置        | 127.0.0.1:9876   |
+|close.msg.throttling   | gateway需要重启时，对发送的close消息进行平滑限流，每秒最多发出X条close消息       | 750   |
+|close.msg.max.wait.seconds  | 开始发送close消息后，server会等待连接全部被关闭。但此过程如果超过X秒，则不再等待，直接调用shutdownGracefully        | 40    |
+|handshake.wait.seconds   | 连接建立后X秒内不登录认证的连接，会被强制断开      | 5   |
+|channel.idle.seconds   | X秒内没有读到过新数据的连接，认为是僵死连接，会被强制断开        | 280    |
+|probe.idle.seconds   | X秒内没有读到过新数据，且在前台状态的连接，服务端主动发送探测消息       | 130    |
+|probe.wait.seconds   | 发送探测消息后X秒内没有收到回复的连接，会被强制断开       | 4    |
+|long.lasting.close.hours  | 持续时间超过X小时的连接，定期断开，以免redis数据过期失效，导致其他错误。设为-1关闭此功能       | 144    |
+|room.message.async | 是否异步发送房间消息       | false    |
+
+### sona-service
+
+| key      | Description | value     |
+| :---        |    :----   |          :--- |
+|dubbo.registry.address      | dubbo注册地址       | zookeeper://127.0.0.1:2181   |
+|spring.kafka.bootstrap-servers   | kafka server配置        | 127.0.0.1:9092    |
+|rocketmq.name-server   | rocketmq server配置        | 127.0.0.1:9876   |
+|spring.redis.host   | redis 地址配置      | 127.0.0.1  |
+|spring.redis.password  | redis密码        | qinwei   |
+|spring.datasource.url   | mysql连接地址     | jdbc:mysql://127.0.0.1:3306/sona?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false   |
+|spring.datasource.username   | mysql用户名       | root    |
+|spring.datasource.password   | mysql密码       |qinwei123    |
+|zego.app.id   | 申请zego的 appid      |     |
+|zego.app.secret  | 申请zego 的app秘钥      |    |
+|zego.start.mix.url | 发起zego混流的地址       |    |
+|zego.stop.mix.url | 发起zego停止混流的地址       |    |
+|zego.token.url| 获取zego token的地址       |    |
+|zego.server.secret | 申请zego的server 秘钥      |    |
+|zego.mix.retry.count | 发起zego混流的失败重试次数       |  0  |
+|zego.prefix.url | 播放zego cdn混流的域名      |    |
+|zego.appsign | zego 的appsign      |    |
+|tencent.appid | 申请trtc的 appid       |    |
+|tencent.region | 申请trtc的 region       |    |
+|tencent.endpoint | 申请trtc的endpoint       |    |
+|tencent.secret.id | 申请trtc的secret id       |    |
+|tencent.secret.key | 申请trtc的 secret key       |    |
+|tencent.secretkey | 申请trtc的secretkey       |    |
+|tencent.prefix.url | trtc 拉流的域名       |    |
+|tencent.rtmp.url | trtc 的rtmp域名     |    |
+|spi.msg.productCode |        |    |
 
