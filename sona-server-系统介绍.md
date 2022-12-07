@@ -62,8 +62,9 @@ Springboot/Dubbo/Zookeeper/Apollo/Cat/Redis/RocketMQ/Kafka/MySql/ElasticSearch/H
 |tencent.secretkey | 申请trtc的secretkey       |    |
 |tencent.prefix.url | trtc 拉流的域名       |    |
 |tencent.rtmp.url | trtc 的rtmp域名     |    |
-|spi.msg.productCode |    客户端发送消息回调业务方（多个业务方用 逗号 隔开，例如 "chatroom,living"，配置了业务方后，需要实现 MessageCallbackRemoteService 
-接口，在回调方法中可以对消息进行 风控或者 消息内容的组装）    |    |
+|spi.msg.productCode |    客户端发送消息回调业务方（多个业务方用 逗号 隔开，例如 "chatroom,living"，配置了业务方后，需要实现 MessageCallbackRemoteService接口，在回调方法中可以对消息进行 风控或者 消息内容的组装）    |    |
+|message.flow.config |    消息频控配置（基于消息优先级配置）    |  {"HIGH":{"capacity":0,"highCapacity":30,"request":1,"deduct":1},"MEDIUM_HIGH":{"capacity":60,"highCapacity":30,"request":30,"deduct":1},"MEDIUM":{"capacity":60,"highCapacity":30,"request":30,"deduct":1},"LOW":{"capacity":60,"highCapacity":30,"request":60,"deduct":1}}  |
+|message.delay.config |    消息最大延迟配置（单位毫秒，超过最大延迟时间还未发送的消息会丢弃）    |  {"MEDIUM_HIGH":30000,"MEDIUM":5000,"LOW":1000}  |
 
 ### sona-session
 
