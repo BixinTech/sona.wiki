@@ -62,5 +62,46 @@ Springboot/Dubbo/Zookeeper/Apollo/Cat/Redis/RocketMQ/Kafka/MySql/ElasticSearch/H
 |tencent.secretkey | 申请trtc的secretkey       |    |
 |tencent.prefix.url | trtc 拉流的域名       |    |
 |tencent.rtmp.url | trtc 的rtmp域名     |    |
-|spi.msg.productCode |    客户端发送消息回调业务方（多个业务方用 逗号 隔开，例如 "chatroom,living"，配置了业务方后，需要实现 MessageCallbackRemoteService 接口，在回调方法中可以对消息进行 风控或者 消息内容的组装）    |    |
+|spi.msg.productCode |    客户端发送消息回调业务方（多个业务方用 逗号 隔开，例如 "chatroom,living"，配置了业务方后，需要实现 MessageCallbackRemoteService 
+接口，在回调方法中可以对消息进行 风控或者 消息内容的组装）    |    |
 
+### sona-session
+
+| key      | Description | value     |
+| :---        |    :----   |          :--- |
+|dubbo.registry.address      | dubbo注册地址       | zookeeper://127.0.0.1:2181   |
+|rocketmq.name-server   | rocketmq server配置        | 127.0.0.1:9876   |
+|spring.redis.host   | redis 地址配置      | 127.0.0.1  |
+|spring.redis.password  | redis密码        | qinwei   |
+|server.stat.outdate.seconds  | 长时间没有更新stat信息的server，视为无效。server信息过期时间     |   30  |
+|server.stat.outdate.keep  | 长时间没有更新stat信息的server，视为无效。是否继续保留server信息过期的连接     |  false  |
+
+
+### sona-web
+
+| key      | Description | value     |
+| :---        |    :----   |          :--- |
+|dubbo.registry.address      | dubbo注册地址       | zookeeper://127.0.0.1:2181   |
+|spring.kafka.bootstrap-servers   | kafka server配置        | 127.0.0.1:9092    |
+|spring.redis.host   | redis 地址配置      | 127.0.0.1  |
+|spring.redis.password  | redis密码        | qinwei   |
+|spring.datasource.url   | mysql连接地址     | jdbc:mysql://127.0.0.1:3306/sona?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false   |
+|spring.datasource.username   | mysql用户名       | root    |
+|spring.datasource.password   | mysql密码       |qinwei123    |
+
+
+
+### sona-console
+
+| key      | Description | value     |
+| :---        |    :----   |          :--- |
+|dubbo.registry.address      | dubbo注册地址       | zookeeper://127.0.0.1:2181   |
+|spring.kafka.bootstrap-servers   | kafka server配置        | 127.0.0.1:9092    |
+|spring.redis.host   | redis 地址配置      | 127.0.0.1  |
+|spring.redis.password  | redis密码        | qinwei   |
+|spring.datasource.url   | mysql连接地址     | jdbc:mysql://127.0.0.1:3306/sona?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false   |
+|spring.datasource.username   | mysql用户名       | root    |
+|spring.datasource.password   | mysql密码       |qinwei123    |
+|spring.elasticsearch.rest.uris   | es 地址      |http://127.0.0.1:9200   |
+|spring.elasticsearch.rest.username   | es 用户名      |elastic   |
+|spring.elasticsearch.rest.password   | es 密码       |qinwei    |
