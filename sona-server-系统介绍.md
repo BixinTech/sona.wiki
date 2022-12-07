@@ -62,5 +62,5 @@ Springboot/Dubbo/Zookeeper/Apollo/Cat/Redis/RocketMQ/Kafka/MySql/ElasticSearch/H
 |tencent.secretkey | 申请trtc的secretkey       |    |
 |tencent.prefix.url | trtc 拉流的域名       |    |
 |tencent.rtmp.url | trtc 的rtmp域名     |    |
-|spi.msg.productCode |        |    |
+|spi.msg.productCode |    客户端发送消息回调业务方（多个业务方用 逗号 隔开，例如 "chatroom,living"，配置了业务方后，需要实现 MessageCallbackRemoteService 接口，在回调方法中可以对消息进行 风控或者 消息内容的组装）    |    |
 
