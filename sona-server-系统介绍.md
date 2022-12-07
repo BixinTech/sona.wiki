@@ -490,3 +490,85 @@ sona 有很多内置的消息，比如加入房间、离开房间等会自动下
     "roomId":""
 }
 ```
+
+## 全链路日志
+为了方便排查问题，sona 实现了全链路日志，可以根据 traceId 快速查出一次请求所经过的所有服务链路
+
+*  http web请求 ，配置 TraceFilter 即可， sona-web 中已添加无需额外配置
+
+```java
+public class TraceFilter implements Filter {
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+        HttpServletRequest httpServletRequest = (HttpServletRequest) request;
+        putParamFromHeader(TracerContext.TRACER_TRACE_ID, httpServletRequest);
+        TraceHelper.init();
+        try {
+            chain.doFilter(request, response);
+        } finally {
+            TraceHelper.reset();
+        }
+    }
+
+    private void putParamFromHeader(String key, HttpServletRequest request) {
+        TracerContext context = TracerContext.getContext();
+        String value = context.get(key);
+        if (StringUtils.isEmpty(value)) {
+            context.put(key, request.getHeader(key));
+        }
+    }
+
+}
+```
+```java
+@Configuration
+public class FilterConfig {
+
+    @Bean
+    public FilterRegistrationBean<TraceFilter> traceFilterRegistration() {
+        FilterRegistrationBean<TraceFilter> registration = new FilterRegistrationBean<>();
+        registration.setFilter(new TraceFilter());
+        registration.addUrlPatterns("/*");
+        registration.setName("traceFilter");
+        registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        return registration;
+    }
+
+}
+```
+
+*  dubbo 接口调用自动开启了，无需额外配置
+
+*  kafka 传递 traceid ，需要在 application.properties 文件添加配置，消费消息时统一使用 @KafkaListener 即可自动开启，各模块都已添加
+
+```
+spring.kafka.producer.properties.interceptor.classes=cn.bixin.sona.common.kafka.TraceProducerInterceptor
+```
+
+*  rocketmq 传递 traceid ，自动开启，无需额外配置, 消费消息必须要实现 RocketMQListener<MessageExt>
+
+```java
+@RocketMQMessageListener(topic = "topic-msg-test", consumerGroup = "topic-msg-test_group", messageModel = MessageModel.BROADCASTING)
+@Component
+@Slf4j
+public class MessageConsumer implements RocketMQListener<MessageExt> {
+
+    @Override
+    public void onMessage(MessageExt message) {
+        log.info("rocketmq recieve :{}", message);
+    }
+}
+```
+
+*  业务上手动开启
+
+```java
+TraceHelper.init();
+try {
+    // 业务处理
+} finally {
+    TraceHelper.reset();
+}
+```
+
