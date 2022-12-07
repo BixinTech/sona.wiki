@@ -329,3 +329,163 @@ topic：TOPIC_SERVER_STATS
     "tm": "时间戳"
 }
 ```
+
+## sona 消息格式
+
+下发的房间消息格式统一如下：
+
+```json
+{
+    "data": {
+      "biz":{},
+       "":""
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 901,
+    "roomId":""
+}
+```
+
+sona 有很多内置的消息，比如加入房间、离开房间等会自动下发消息，msgType 已经固定好，业务方的type不能重复
+
+*  创建房间
+```json
+{
+    "data": {
+      "uid":""
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10000,
+    "roomId":""
+}
+```
+
+*  关闭房间
+```json
+{
+    "data": {
+      "roomId":"",
+      "uid":""
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10001,
+    "roomId":""
+}
+```
+
+*  进入房间
+```json
+{
+    "data": {
+      "roomId":"",
+      "uid":""
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10002,
+    "roomId":""
+}
+```
+
+*  离开房间
+```json
+{
+    "data": {
+      "roomId":"",
+      "uid":""
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10003,
+    "roomId":""
+}
+```
+
+*  管理员设置/取消
+```json
+{
+    "data": {
+      "roomId":"",
+      "uid":"",
+      "isAdmin":"0/1"
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10004,
+    "roomId":""
+}
+```
+
+*  拉黑设置/取消
+```json
+{
+    "data": {
+      "roomId":"",
+      "uid":"",
+      "isBlock":"0/1"
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10005,
+    "roomId":""
+}
+```
+
+
+*  禁言设置/取消
+```json
+{
+    "data": {
+      "roomId":"",
+      "uid":"",
+      "isMute":"0/1",
+      "duration":"分钟"
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10006,
+    "roomId":""
+}
+```
+
+
+*  踢人
+```json
+{
+    "data": {
+      "roomId":"",
+      "uid":""
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10007,
+    "roomId":""
+}
+```
+
+*  云商热切
+```json
+{
+    "data": {
+      "roomId":"",
+      "pullMode":"",
+       "pushMode":"",
+       "supplier":"",
+       "bitrate":"",
+       "playerType":"",
+       "streamId":"",
+       "streamUrl":""
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10008,
+    "roomId":""
+}
+```
+
+*  静音设置/取消
+```json
+{
+    "data": {
+      "roomId":"",
+      "isMute":"0/1",
+      "streamList":""
+    },
+    "messageId": "79afe835-d55e-4d71-a155-76a1150f9447",
+    "msgType": 10009,
+    "roomId":""
+}
+```
