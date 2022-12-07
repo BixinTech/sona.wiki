@@ -109,7 +109,7 @@ Springboot/Dubbo/Zookeeper/Apollo/Cat/Redis/RocketMQ/Kafka/MySql/ElasticSearch/H
 
 
 ## 数据库表结构
-[建表 sql](https://github.com/BixinTech/sona-server/blob/v1.0/doc/sona.sql)
+[建表 sql 语句](https://github.com/BixinTech/sona-server/blob/v1.0/doc/sona.sql)
 
 ## MQ 消息格式
 ### Kafka
@@ -323,7 +323,7 @@ topic：TOPIC_SERVER_STATS
 ```json
 {
     "startTime": "网关启动时间",
-    "serverId": "服务器ip,
+    "serverId": "服务器ip",
     "authConn":"有效连接数",
     "unAuthConn": "无效连接数",
     "tm": "时间戳"
