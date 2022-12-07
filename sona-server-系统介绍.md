@@ -8,7 +8,7 @@ sona-server 一共包含7个模块
 *  sona-demo-web 是一个简单的聊天室 demo，可以基于它快速体验聊天室基本的语音、消息、打赏等功能
 
 因为sona-server是一套完整的语音房系统，依赖比较多，包括：
-springboot/dubbo/apollo/cat/redis/rocketmq/kafka/mysql/elasticsearch/hbase
+springboot/dubbo/zookeeper/apollo/cat/redis/rocketmq/kafka/mysql/elasticsearch/hbase
 
 每个模块都可单独打包，可以在 pom.xml 文件中配置自己公司的maven仓库，方便服务部署。
 
