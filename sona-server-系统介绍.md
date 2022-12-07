@@ -106,3 +106,226 @@ Springboot/Dubbo/Zookeeper/Apollo/Cat/Redis/RocketMQ/Kafka/MySql/ElasticSearch/H
 |spring.elasticsearch.rest.uris   | es 地址      |http://127.0.0.1:9200   |
 |spring.elasticsearch.rest.username   | es 用户名      |elastic   |
 |spring.elasticsearch.rest.password   | es 密码       |qinwei    |
+
+
+## 数据库表结构
+[建表 sql](https://github.com/BixinTech/sona-server/blob/v1.0/doc/sona.sql)
+
+## MQ 消息格式
+### Kafka
+*  房间消息全链路日志
+
+topic： TOPIC-ROOM-IM-MESSAGE-LOG
+```json
+{
+    "messageId": "消息id",
+    "roomId": "房间id",
+    "msgType": "消息类型",
+    "productCode": "业务方",
+    "priority": "消息优先级",
+    "uid": "发送uid",
+    "content": "消息内容",
+    "toUid": "点对点消息指定的uids",
+    "sendTime": "发送时间(毫秒时间戳)"  
+}
+```
+
+*  聊天室和群组消息保存
+
+topic： TOPIC-ROOM-MESSAGE-RECORDER
+```json
+{
+    "messageId": "消息id",
+    "roomId": "房间id",
+    "productCode": "业务方",
+    "uid": "发送uid",
+    "content": "消息内容",
+    "sendTime": "发送时间"
+}
+```
+
+*  聊天室中高、中、低等级消息处理
+
+topic： TOPIC-ROOM-IM-MESSAGE
+```json
+{
+    "messageId": "消息id",
+    "roomId": "房间id",
+    "msgType": "消息类型",
+    "productCode": "业务方",
+    "priority": "消息优先级",
+    "uid": "发送uid",
+    "content": "消息内容",
+    "needToSave": "消息是否保存",
+    "ackUids":[],// ack用户
+    "sendTime": "发送时间"
+}
+```
+
+*  聊天室需要 ack 的消息
+
+topic： TOPIC_CHATROOM_MESSAGE_ACK
+```json
+{
+    "messageId": "消息id",
+    "roomId": "房间id",
+    "msgType": "消息类型",
+    "productCode": "业务方",
+    "priority": "消息优先级",
+    "uid": "发送uid",
+    "content": "消息内容",
+    "needToSave": "消息是否保存",
+    "ackUids":[],// ack用户
+    "sendTime": "发送时间"
+}
+```
+
+*  处理客户端回复的 ack 消息
+
+topic： TOPIC_ROOM_ACK_MESSAGE
+```json
+{
+    "messageId": "消息id",
+    "roomId": "房间id",
+    "messageType":"消息类型 106:ack",
+    "uid": "发送uid"
+}
+```
+
+*  长链事件日志
+
+topic： TOPIC-MERCURY_EVENT_LOG
+```json
+{
+    "uid": "uid",
+    "server": "网关机器ip",
+    "addr": "连接 ip:port",
+    "type": "连接类型，2 聊天室",
+    "device": "设备id",
+    "event": "事件",
+    "content": "内容",
+    "cmd": "command",
+    "header":"header 内容",
+    "sendTime": "发送时间"
+}
+```
+
+*  客户端上报长链日志
+
+topic： TOPIC-MERCURY_CLIENT_LOG
+```json
+{
+  "id": "",
+  "sendTime": 0,  //毫秒时间戳
+  "common": "",
+  "desc": "",
+  "details": "",
+  "ip": "",
+  "model": "",
+  "network": "",
+  "osVer": "",
+  "platform": "",
+  "type": "",
+  "uid": ""
+}
+```
+
+### RocketMQ
+*  处理客户端通过长链发送的房间消息
+
+topic： TOPIC_ROOM_MESSAGE
+```json
+{
+    "messageId": "消息id",
+    "roomId": "房间id",
+    "messageType":"消息类型 100:业务 101:文本 102:图片 103:表情 104:语音 105:视频 106:ack",
+    "msgType": "消息类型",
+    "productCode": "业务方",
+    "priority": "消息优先级",
+    "uid": "发送uid",
+    "content": "消息内容",
+    "needToSave": "消息是否保存"
+}
+```
+
+*  网关处理业务发送的房间消息
+
+topic：TOPIC_CHATROOM_MESSAGE_SEND
+```json
+{
+    "data": "消息体",
+    "room": "房间id",
+    "cmd":"网关cmd命令",
+    "messageId": "消息id",
+    "highPriority": "是否高等级消息",
+    "ackUids": "ack 用户"
+}
+```
+
+*  网关处理业务发送的群组消息
+
+topic：TOPIC_GROUP_MESSAGE_SEND
+```json
+{
+    "data": "消息体",
+    "room": "房间id",
+    "cmd":"网关cmd命令",
+    "messageId": "消息id",
+    "channels": "需要发送的连接"
+}
+```
+
+*  房间连接在线状态
+
+topic：TOPIC_SOCKET_ROOM_SESSION
+```json
+{
+    "tm": "时间戳",
+    "channelId": "连接id",
+    "cmd":"长链cmd 命令",
+    "uid": "用户uid",
+    "room": "房间id",
+    "session": "session 状态",
+    "t": "session type"
+}
+```
+
+*  处理长链房间在线状态
+
+topic：TOPIC_CHATROOM_SESSION_SONA
+```json
+{
+    "timestamp": "时间戳",
+    "room": "房间id",
+    "cmd":"长链cmd 命令",
+    "uid": "用户uid",
+    "reason": "离开房间原因"
+}
+```
+
+*  sona房间在线状态延迟检测
+
+topic：TOPIC_SONA_MERCURY_OFFLINE
+```json
+{
+    "timestamp": "时间戳",
+    "room": "房间id",
+    "cmd":"长链cmd 命令",
+    "uid": "用户uid",
+    "reason": "离开房间原因"
+}
+```
+
+
+*  网关服务器状态统计
+
+topic：TOPIC_SERVER_STATS
+```json
+{
+    "startTime": "网关启动时间",
+    "serverId": "服务器ip,
+    "authConn":"有效连接数",
+    "unAuthConn": "无效连接数",
+    "tm": "时间戳"
+}
+```
