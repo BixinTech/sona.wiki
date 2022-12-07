@@ -1,3 +1,4 @@
+## module介绍
 sona-server 一共包含7个模块
 *  sona-common 是基础模块，包含全链路日志、dubbo 的filter 等功能，被其他模块依赖
 *  sona-gateway 是长连接网关，基于 Netty 开发，使用 mercury 二进制协议
