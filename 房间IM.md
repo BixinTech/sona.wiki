@@ -63,5 +63,42 @@ sona 增加了消息白名单，用来管理消息等级，防止业务方乱用
 
 * 高等级以及中高等级消息需要先配置白名单方可使用
 * 接口参数中传入的消息等级不能高于白名单中配置的等级
+> 比如打赏消息的 msgType 为 333，业务方可以在白名单中配置高等级，然后根据打赏的金额，对333类型的消息设置不同的等级，超过1万设置高等级，小于5块设置低等级
 
+![白名单](https://github.com/BixinTech/sona-server/blob/master/doc/%E6%B6%88%E6%81%AF%E7%99%BD%E5%90%8D%E5%8D%95.png?raw=true)
+
+# 消息频控
+上面也介绍过，当房间消息量太大了，不可能保证每条消息都能送达，也没有必要，比如直播间发言，丢弃一部分是完全可以接收的，所以 sona 做了消息分级和 消息全局频控，不同等级的消息频控策略不同。
+
+## 频控策略
+这里介绍下房间整体的一个频控策略：
+* 单房间每秒最多60条消息
+* 其中高等级消息每秒最多30条
+* 如果在这个1秒的窗口里，前面已经发了60条普通消息，再发30条高优先消息可以发出去；
+* 如果是先发30条高优先级消息，再发40条普通消息，普通消息只能发30条
+
+## 频控算法
+sona 是基于 redis + lua 脚本实现 令牌桶算法，达到精确的全局频控
+> 具体算法实现在 [lua 脚本](https://github.com/BixinTech/sona-server/blob/master/sona-service/sona-core/src/main/resources/META-INF/scripts/request_rate_limiter.lua)
+
+> 不同等级的频控配置在sona-service的apollo 上，可以动态修改 [sona-service apollo 配置](https://github.com/BixinTech/sona-server/wiki/sona-server-%E7%B3%BB%E7%BB%9F%E4%BB%8B%E7%BB%8D#sona-service)
+
+> redis cluster 执行lua脚本时，必须保证 keys 都在同一个slot中
+
+> 可以通过 Redis 中的 hashtag 来保证同一个roomId 的keys都被哈希到同一个slot中
+
+> lua 脚本执行耗时基本在 几毫秒，并且redis 故障或者超时，消息默认可以正常发送
+
+
+### 高等级
+![高等级](https://github.com/BixinTech/sona-server/blob/master/doc/%E9%AB%98%E7%AD%89%E7%BA%A7.png?raw=true)
+
+### 中高等级
+![中高等级](https://github.com/BixinTech/sona-server/blob/master/doc/%E4%B8%AD%E9%AB%98%E7%AD%89%E7%BA%A7.png?raw=true)
+
+### 中等级
+![中等级](https://github.com/BixinTech/sona-server/blob/master/doc/%E4%B8%AD%E7%AD%89%E7%BA%A7.png?raw=true)
+
+### 低等级
+![低等级](https://github.com/BixinTech/sona-server/blob/master/doc/%E4%BD%8E%E7%AD%89%E7%BA%A7.png?raw=true)
 
