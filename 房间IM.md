@@ -89,6 +89,10 @@ sona 是基于 redis + lua 脚本实现 令牌桶算法，达到精确的全局�
 
 > lua 脚本执行耗时基本在 几毫秒，并且redis 故障或者超时，消息默认可以正常发送
 
+* h_token  高等级令牌  30/s  max 30 
+* token    普通令牌    60/s  max 60
+> 当前房间发送一条消息，token减1
+
 
 ### 高等级
 ![高等级](https://github.com/BixinTech/sona-server/blob/master/doc/%E9%AB%98%E7%AD%89%E7%BA%A7.png?raw=true)
@@ -102,5 +106,25 @@ sona 是基于 redis + lua 脚本实现 令牌桶算法，达到精确的全局�
 ### 低等级
 ![低等级](https://github.com/BixinTech/sona-server/blob/master/doc/%E4%BD%8E%E7%AD%89%E7%BA%A7.png?raw=true)
 
+> 群组消息、点对点消息、广播消息不走频控
 
 # 消息隔离
+* 消息优先级隔离，不同等级的消息互不影响
+
+* 可以在 sona-service 中配置 自定义的线程池，实现不同的productCode 之间的消息互不影响
+> 配置 Executor 的bean， bean name 为 ${productCode}-EXECUTOR
+
+# 消息必达
+sona 对重要消息做了 消息必达：
+* 消息必达主要通过 业务ack+重试 实现
+* 只支持高等级
+
+对高等级消息增加 ack 机制，发送高等级消息时，会从当前房间在线列表内选取一批高价值用户作为 ack 用户，这些用户收到需要 ack 的消息，会立即回复服务端已收到。服务端会定时检测，对没有回复ack 的客户端进行消息重发。每条消息都有唯一的消息id 标识，客户端基于消息id 做幂等。
+
+> mercury 长连针对房间消息ack 做了特殊优化，在协议层支持了房间ack。消息发到 Mercury 网关，给需要 ack 的 user 推送消息时，会在协议的header 中添加 ack标识，mercury sdk 解析到这个标识会立即回复一条 ack 消息。
+
+# 消息全链路查询
+为了做到每条消息都可追踪，sona 实现了房间消息的全链路日志查询，可以根据 messageId 查询出消息的发送状态，包括 发送成功、被频控、被丢弃等状态
+
+可以通过sona 后台管理系统上查询 [sona-admin](https://github.com/BixinTech/sona-admin)
+
