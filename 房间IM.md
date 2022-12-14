@@ -81,7 +81,7 @@ sona 增加了消息白名单，用来管理消息等级，防止业务方乱用
 sona 是基于 redis + lua 脚本实现 令牌桶算法，达到精确的全局频控
 > 具体算法实现在 [lua 脚本](https://github.com/BixinTech/sona-server/blob/master/sona-service/sona-core/src/main/resources/META-INF/scripts/request_rate_limiter.lua)
 
-> 不同等级的频控配置在sona-service的apollo 上，可以动态修改 [sona-service apollo 配置](https://github.com/BixinTech/sona-server/wiki/sona-server-%E7%B3%BB%E7%BB%9F%E4%BB%8B%E7%BB%8D#sona-service)
+> 不同等级的频控配置在sona-service的apollo 上，可以动态修改，message.flow.config 和 message.delay.config [sona-service apollo 配置](https://github.com/BixinTech/sona-server/wiki/sona-server-%E7%B3%BB%E7%BB%9F%E4%BB%8B%E7%BB%8D#sona-service)
 
 > redis cluster 执行lua脚本时，必须保证 keys 都在同一个slot中
 
@@ -102,3 +102,5 @@ sona 是基于 redis + lua 脚本实现 令牌桶算法，达到精确的全局�
 ### 低等级
 ![低等级](https://github.com/BixinTech/sona-server/blob/master/doc/%E4%BD%8E%E7%AD%89%E7%BA%A7.png?raw=true)
 
+
+# 消息隔离
